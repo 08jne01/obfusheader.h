@@ -285,9 +285,9 @@
     // Without forceinline the compiler mostly ignores the inline hint and the
     // obfuscation ends up as real calls instead of inlined junk.
     #if OBF_MSVC
-        #define INLINE __forceinline
+        #define INLINE inline __forceinline
     #else
-        #define INLINE __attribute__((always_inline))
+        #define INLINE inline __attribute__((always_inline))
     #endif
 
     // The opposite: keeps a function from being folded into its caller, so the
